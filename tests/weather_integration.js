@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict'),EE=require('node:events');
+const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8'),json=p=>JSON.parse(read(p));
+const meta=json('../apps/wthrcards/metadata.json'),app=read('../apps/wthrcards/'+meta.storage[0].url),defaults=json('../apps/wthrcards/wthrcards.defaults.json');
+let now=Date.UTC(2026,6,4,12),id=0,passed=0,store={'weatherSetting.json':{dataType:'forecast',expiry:120000},'wthrcards.defaults.json':defaults};const timers=new Map(),sent=[],weather=new EE(),Bangle=new EE(),NRF=new EE();
+const storage={readJSON:k=>structuredClone(store[k]),write:(k,v)=>{store[k]=structuredClone(v);},writeJSON:(k,v)=>{store[k]=structuredClone(v);}};
+class Clock extends Date{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}}
+const g=new Proxy({}, {get(t,k){if(k==='getWidth'||k==='getHeight')return ()=>176;if(k==='stringWidth')return x=>String(x).length*6;return ()=>g;}});
+Bangle.isLCDOn=()=>true;Bangle.setUI=()=>{};NRF.getSecurityStatus=()=>({connected:true});
+const ctx={exports:weather,Date:Clock,process:{env:{HWVERSION:2}},require:k=>k==='Storage'?storage:weather, Bluetooth:{println:v=>sent.push(v)}, E:{toArrayBuffer:s=>{const b=Uint8Array.from(s,c=>c.charCodeAt(0)).buffer; b.length=b.byteLength;return b;},showMessage(){}},atob:s=>Buffer.from(s,'base64').toString('latin1'),g,Bangle,NRF,BTN1:1,load(){},setWatch:()=>++id,clearWatch(){},setInterval:()=>++id,clearInterval(){},setTimeout:(fn,delay,...args)=>{timers.set(++id,{fn,at:now+delay,args});return id;},clearTimeout:i=>timers.delete(i)};
+ctx.global=ctx;vm.createContext(ctx);vm.runInContext('Object.defineProperty(Object.prototype,"clone",{value:function(){return JSON.parse(JSON.stringify(this));},enumerable:false});',ctx);vm.runInContext(read('upstream/weather-lib-0.35.js'),ctx);
+function push(name){ctx.msg=json('fixtures/'+name+'.json');vm.runInContext('exports.update(JSON.parse(JSON.stringify(msg)))',ctx);}
+function advance(ms){now+=ms;for(const [i,t] of [...timers])if(t.at<=now){timers.delete(i);t.fn(...t.args);}}
+function test(name,fn){fn();passed++;console.log('PASS '+name);}
+test('official v1 update, receipt, basic mode and v2 request',()=>{push('weather-v1');assert.equal(weather.getWeather(false).time,now);assert.equal(weather.getWeather(false).temp,297.15);assert.ok(sent.some(x=>x.includes('"f":true')));});
+test('official v2 update and decoder',()=>{let events=0;weather.on('update2',()=>events++);push('weather-v2');let w=weather.getWeather(true);assert.equal(events,1);assert.equal(w.temp,24);assert.equal(w.feels,29);assert.equal(w.wind,15);assert.equal(w.uv,6.5);assert.equal(w.hourfcast.time[0],now/1000+1800);assert.equal(w.hourfcast.time[2],now/1000+9000);assert.equal(w.hourfcast.wind[2],255);assert.equal(w.hourfcast.temp[2],-128);assert.equal(w.hourfcast.code[1],200);});
+vm.runInContext(app.replace(/\}\)\(\);\s*$/,'globalThis.inspect={get cards(){return cards},get data(){return data},updateWeatherData,cleanup};})();'),ctx);
+const c=title=>ctx.inspect.cards.find(x=>x.title===title);
+test('app consumes official extended decoder and forecast',()=>{assert.equal(ctx.inspect.data.extended,true);assert.equal(c('NOW').detail,'feels 29°');assert.ok(c('CRITICAL'));assert.equal(c('CHANGE').value,'-11°');});
+test('official cache expiry clears app snapshot after polling',()=>{advance(121000);ctx.inspect.updateWeatherData(false);assert.equal(ctx.inspect.data,null);assert.equal(c('DATA').value,'--');});
+test('official Basic setting returns legacy snapshot',()=>{store['weatherSetting.json']={dataType:'basic',expiry:120000};push('weather-v1');ctx.inspect.updateWeatherData(false);assert.equal(ctx.inspect.data.extended,false);assert.equal(c('ACTION').value,'CHECK');});
+test('official refresh throttling',()=>{const n=sent.length;weather.updateWeather(false);assert.equal(sent.length,n);now+=301000;weather.updateWeather(false);assert.equal(sent.length,n+2);});
+test('emulator seed produces fresh decodable v1/v2 fixtures',()=>{let launched;ctx.btoa=s=>Buffer.from(s,'latin1').toString('base64');ctx.load=name=>{launched=name;};vm.runInContext(read('../tools/emulator_seed_console.txt'),ctx);assert.equal(launched,'wthrcards.app.js');assert.equal(weather.getWeather(false).time,now);let w=weather.getWeather(true);assert.equal(w.temp,24);assert.equal(w.hourfcast.time[0],Math.floor(now/1000)+1800);ctx.inspect.updateWeatherData(false);assert.ok(c('CRITICAL'));assert.equal(c('CHANGE').value,'-11°');});
+console.log(`${passed} official Weather integration tests passed (Node VM, synthetic fixtures).`);

@@ -1,0 +1,55 @@
+{
+  "id": "wthrcards",
+  "name": "Weather Cards",
+  "shortName": "W Cards",
+  "version": "0.99",
+  "author": "fparri",
+  "description": "Japanese kawaii weather insights for Bangle.js 2: current conditions, rain and temperature changes, clothing advice, forecast hazards, Thom, UV and sun times. Uses official Weather data. Swipe to navigate.",
+  "icon": "app.png",
+  "screenshots": [
+    {
+      "url": "screenshot.png"
+    },
+    {
+      "url": "screenshot_rain.png"
+    },
+    {
+      "url": "screenshot_wear.png"
+    },
+    {
+      "url": "screenshot_critical.png"
+    }
+  ],
+  "tags": "outdoors,tool",
+  "supports": [
+    "BANGLEJS2"
+  ],
+  "dependencies": {
+    "weather": "app"
+  },
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "wthrcards.app.js",
+      "url": "weather_cards_0.99.js"
+    },
+    {
+      "name": "wthrcards.img",
+      "url": "app-icon.js",
+      "evaluate": true
+    },
+    {
+      "name": "wthrcards.settings.js",
+      "url": "settings.js"
+    },
+    {
+      "name": "wthrcards.defaults.json",
+      "url": "wthrcards.defaults.json"
+    }
+  ],
+  "data": [
+    {
+      "name": "wthrcards.json"
+    }
+  ]
+}

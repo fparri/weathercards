@@ -1,0 +1,13 @@
+{
+  "t": "weather",
+  "v": 1,
+  "loc": "Test City",
+  "temp": 297.15,
+  "hi": 301.15,
+  "lo": 286.15,
+  "hum": 65,
+  "code": 800,
+  "txt": "clear sky",
+  "wind": 15,
+  "wdir": 45
+}

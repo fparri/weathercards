@@ -1,0 +1,18 @@
+{
+  "windStrongKmh": 40,
+  "windVeryStrongKmh": 60,
+  "rainAlertPercent": 70,
+  "rainCardPercent": 30,
+  "showUV": true,
+  "showUvFrom": 0.1,
+  "showTodayHiLo": true,
+  "showThom": true,
+  "showFrostCard": true,
+  "showActionCard": true,
+  "showWearCard": true,
+  "sunOffsetHours": 0,
+  "staleHours": 6,
+  "sunTzMode": 0,
+  "showRainCard": true,
+  "showChangeCard": true
+}

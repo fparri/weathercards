@@ -1,0 +1,22 @@
+0.01: Initial Weather Cards package.
+0.02: Refactor and streamline code while preserving the card UI. Removed legacy hourly/daily screen logic, centralized card generation, simplified rendering helpers, and reduced app.js size.
+0.03: Remove the warning border from the visibility card so it matches the other card screens.
+0.04: Remove visibility card, move today high/low after current weather, make UV and Thom labels more action-oriented, and replace the generic sun card with nearest sunrise/sunset cards using distinct icons.
+0.05: Add Frost and stale-data cards, make Alert/Umbrella more action-oriented, improve sunrise/sunset details, and apply the final prioritized card order.
+0.06: Switch the app UI language to English, add Action and Wear cards, add dynamic Comfort/Muggy Thom title, and color only the icons with strong Bangle.js 2-friendly colors.
+0.07: Normalize source weather condition text to English on the Now card, so localized provider strings such as "pioggia" are displayed as "Rain".
+0.08: Filled action/wear icons, alert header in red, removed alert frame on alert card.
+0.09: Remove duplicate action on alerts, improve wear/comfort icons, neutral NOW card, sanitize invalid hi/lo temperatures.
+0.10: Add PLACE card, clarify rain alert timing/title, replace Comfort icon with smiley.
+0.11: Removed DATA and dedicated RAIN cards, reordered cards, removed all card frames, kept ALERT/CRITICAL title red, balanced icon/value sizing.
+0.12: Fit long main text without ellipsis; PLACE now shows full location using wrapped text.
+0.13: Refine icon colors: Today high/low arrows red and blue, rain action red, rain jacket orange, and comfort smiley yellow.
+0.14: Add clearer positive Action icon and ENJOY outside wording, green map icon, NOW condition label, LIGHT clothes wording, and kawaii comfort face with sweat levels.
+0.15: Applied the playful/kawaii filled-icon style across the app while keeping the same readable card layout.
+0.16: Polish the playful/kawaii style with HERE location title, cleaner footer, smarter positive actions, curated NOW labels, expressive comfort faces, and tiny color badges.
+0.17: Use the standard weather.getWeather(true) API for extended/forecast data and remove the duplicated weather2 decoder for a cleaner BangleApps-friendly implementation.
+0.18: Fixed HERE card text/footer overlap for long location names.
+0.19: Improved timezone handling for sunrise/sunset and forecast times; added automatic distant-location correction and manual Sun UTC offset setting.
+0.20: Fixed sunrise/sunset timezone display on Bangle.js by avoiding unsupported Date.getUTC* methods.
+0.21: Validate weather data and settings, distinguish current/nearest/strongest weather hazards, prevent advice from stale or missing data, use both Weather update events, separate rain advice horizons, use feels-like temperature, correct UV and wind cues, add explicit timezone modes and swipe navigation, reuse cards during navigation, refresh footer only when possible, and clean up listeners/timers/watches. Host regression tests included in package.
+0.99: Release candidate. Japanese kawaii native mascots, shared risk and advice engine, rain/change/frost insights, snapshot selection, touch refresh and vertical swipes, deferred LCD-off work, host tests and release pipeline. Hardware validation pending.

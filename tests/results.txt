@@ -1,0 +1,96 @@
+Weather Cards 0.99 RC — local test report
+Date: 2026-12-10
+Node: v22.16.0
+Command: TZ=UTC python tools/check_release.py --package
+PASS current thunder without forecast
+PASS text-only thunder
+PASS snow plus extreme wind selects wind
+PASS nearest warning and later critical both shown
+PASS current warning and future critical both shown
+PASS unsorted/missing forecast fields
+PASS expired forecast removed by timer
+PASS rain code without probability
+PASS rain probability 40 percent
+PASS rain at +20h not immediate wear
+PASS rain at +4h marked later
+PASS old data blocks advice
+PASS unknown time blocks advice
+PASS future timestamp blocked
+PASS insufficient data no positive suggestion
+PASS bad values rejected
+PASS UV fractional LOW
+PASS legacy Kelvin and feels
+PASS v2 feels used, not real air temp
+PASS wind compass 8 directions
+PASS unknown wind not fabricated
+PASS manual timezone migration +5:45
+PASS provider timezone +2
+PASS estimated timezone marked
+PASS threshold consistency
+PASS update2 refresh and debounce
+PASS no rendering LCD off, resume refresh
+PASS swipe both ways and no card rebuild on navigation
+PASS partial footer refresh
+PASS cache expiry never resurrected
+PASS cleanup removes timers watches and listeners
+PASS short button advances, long button exits
+PASS freezing rain severe
+PASS current hazard does not steal focus on every minute
+PASS newer basic preferred over old extended
+PASS imminent critical forecast blocks light clothes
+PASS extended missing UV/rain does not give green or light advice
+PASS day high/low not carried past local midnight
+PASS 200 simulated swipes retain same cards and no new timers
+PASS settings menu paired thresholds and saved legacy values
+PASS distinct equal severity hazards preserved
+PASS current simultaneous equal severity wind and thunder
+PASS distant fog does not suppress ACTION
+PASS heat and UV combined, not UV alone
+PASS high probability not observed rain
+PASS text with future rain does not imply rain now
+PASS new location basic within 30 seconds wins
+PASS new location extended wins over older basic
+PASS equal receipt but conflicting locality prefers basic
+PASS future invalid receipt cannot displace valid local data
+PASS generic timezone ambiguous ignored
+PASS forecast frost and non-frost CHANGE
+PASS forecast sentinels do not become frost or wind
+PASS rain forecast uses timestamp not index
+PASS RAIN CHANGE preferences
+PASS UV starts protection at 3
+PASS feels like shown in NOW only when significant
+PASS dirty LCD off defers weather reads
+PASS touch contextual update once, no positive claim
+PASS touch outside DATA not request, vertical swipe home and exit
+PASS basic without verified wind units no positive advice
+
+61 tests passed (Node.js simulation).
+PASS official v1 update, receipt, basic mode and v2 request
+PASS official v2 update and decoder
+PASS app consumes official extended decoder and forecast
+PASS official cache expiry clears app snapshot after polling
+PASS official Basic setting returns legacy snapshot
+PASS official refresh throttling
+PASS emulator seed produces fresh decodable v1/v2 fixtures
+7 official Weather integration tests passed (Node VM, synthetic fixtures).
+PASS manifest, single manifest version, ChangeLog, files, defaults and runtime contract
+PASS package weather_cards_0.99_bangleapps.zip 2221cb4c52caf4f914dd94fb73a22aebe4a10f3d5d884269108ca9eeabdb1ce0
+
+Three application JS syntax checks passed. Emulator seed script syntax checked; seed tested with official decoder in Node VM, not the actual emulator.
+
+Official upstream sanitycheck attempt: blocked (supplied ZIP has empty webtools/core submodule directories; network unavailable).
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module '../webtools/heatshrink'
+Require stack:
+- /tmp/sanity99/bin/sanitycheck.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+
+No GitHub Actions execution, no hardware/firmware, no actual provider captures, no physical benchmark.
+Source SHA256: b72f254864d3c5e12d6e11d1de4a36119b7555e8e5dbe94ab9aa8ae3478c7e16  apps/wthrcards/weather_cards_0.99.js

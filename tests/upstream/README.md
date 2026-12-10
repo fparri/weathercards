@@ -1,0 +1,1 @@
+Exact test-only Weather library from supplied BangleApps ZIP, commit recorded in ZIP comment `0b766e8f5340cf7a48470bb49870a180f58a77bf`, apps/weather/lib.js, version 0.35. MIT license retained. Never installed on watch or bundled into runtime. Node VM emulates limited Espruino host APIs; it is not firmware. No modified decoder.
